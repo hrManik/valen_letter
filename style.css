@@ -1,0 +1,97 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff4e8a, #ff9ecf);
+    overflow: hidden;
+}
+
+/* Container */
+.container {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background: #ffccd5;
+    border-radius: 8px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* Flap */
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ff8fab;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 2;
+}
+
+/* Letter */
+.letter {
+    position: absolute;
+    width: 90%;
+    left: 5%;
+    top: 100%;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    transition: 10s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 1;
+}
+
+.letter h1 {
+    color: #ff4e8a;
+    margin-bottom: 15px;
+}
+
+.letter p {
+    margin: 8px 0;
+    color: #444;
+    font-size: 14px;
+}
+
+/* Open animation */
+.container.open .flap {
+    transform: rotateX(180deg);
+}
+
+.container.open .letter {
+    top: -120px;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 4s linear forwards;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-500px);
+        opacity: 0;
+    }
+}
